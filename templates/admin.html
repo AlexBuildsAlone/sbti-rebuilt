@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>评判历史 · Admin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="admin-wrap">
+    <h1>评判历史（最近 50 条）</h1>
+    {% if not records %}
+      <p class="muted">暂无记录。</p>
+    {% endif %}
+    {% for r in records %}
+      <div class="admin-record">
+        <div class="admin-meta">
+          <code>{{ r.session_id }}</code>
+          <span>{{ r.created_at }}</span>
+          <span>mode: {{ r.mode }}</span>
+        </div>
+        {% if r.result and r.result.ai_evaluation %}
+          <h3>{{ r.result.ai_evaluation.headline }}</h3>
+          <p>{{ r.result.ai_evaluation.core_insight }}</p>
+          {% if r.result.original_baseline %}
+            <p class="muted">原版 baseline：{{ r.result.original_baseline.cn_name }}（{{ r.result.original_baseline.similarity }}%）</p>
+          {% endif %}
+        {% endif %}
+        <details>
+          <summary>完整 JSON</summary>
+          <pre>{{ r | tojson(indent=2) }}</pre>
+        </details>
+      </div>
+    {% endfor %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "app_name": "SBTI · 人格评判大师版",
+  "model_name": "gpt-4o-mini",
+  "enable_dynamic_questions": true,
+  "enable_followup": true,
+  "enable_easter_egg": true,
+  "admin_password": "change-me"
+}

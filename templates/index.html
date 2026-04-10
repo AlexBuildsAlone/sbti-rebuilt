@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ config.app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div id="app-root" data-mode="loading">
+    <!-- 顶部 -->
+    <header class="site-header">
+      <h1 class="site-title">{{ config.app_name }}</h1>
+      <p class="site-sub">题目是认真的，评判换成了 AI 人格评判大师</p>
+      <div class="mode-switch" id="mode-switch">
+        <button type="button" data-mode="standard" class="mode-btn is-active">标准题目</button>
+        {% if config.enable_dynamic_questions %}
+        <button type="button" data-mode="dynamic" class="mode-btn">🎲 动态题目（实验）</button>
+        {% endif %}
+      </div>
+    </header>
+
+    <!-- 开始页 -->
+    <section id="start-screen" class="screen is-active">
+      <div class="card">
+        <h2>准备好了吗？</h2>
+        <p>一共 30 道题，覆盖 15 个维度。认真答完，人格评判大师会给你一份深度解读。</p>
+        <p class="muted">原版 SBTI 的评判算法是"曼哈顿距离找最近的预设标签"——这一版把评判换成了注入了心理学 skills 的 AI Agent。</p>
+        <button type="button" id="start-btn" class="primary-btn">开始答题</button>
+      </div>
+    </section>
+
+    <!-- 答题页 -->
+    <section id="quiz-screen" class="screen">
+      <div class="progress-wrap">
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+        <div class="progress-text"><span id="progress-idx">0</span> / <span id="progress-total">30</span></div>
+      </div>
+      <div id="question-container"></div>
+      <div class="quiz-actions">
+        <button type="button" id="prev-btn" class="ghost-btn">上一题</button>
+        <button type="button" id="next-btn" class="primary-btn">下一题</button>
+      </div>
+    </section>
+
+    <!-- Loading -->
+    <section id="loading-screen" class="screen">
+      <div class="loading-wrap">
+        <div class="loading-spinner"></div>
+        <p id="loading-text">人格评判大师正在解读你的答案...</p>
+      </div>
+    </section>
+
+    <!-- 追问页 -->
+    <section id="followup-screen" class="screen">
+      <div class="card">
+        <h2>人格评判大师想再问你几个问题</h2>
+        <p class="muted">这几道题是 AI 根据你的数据现取的——它觉得需要再看清楚一点，才好下判断。</p>
+        <div id="followup-container"></div>
+        <div class="quiz-actions">
+          <button type="button" id="followup-submit" class="primary-btn">提交追问</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结果页 -->
+    <section id="result-screen" class="screen">
+      <div id="result-container"></div>
+      <div class="result-actions">
+        <button type="button" id="restart-btn" class="ghost-btn">重新开始</button>
+      </div>
+      <footer class="result-footer">
+        <p class="muted disclaimer">仅供娱乐，不作任何诊断。原版 SBTI 由 @蛆肉儿串儿 设计，本版是基于原版的重构实验。</p>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    window.__APP_CONFIG__ = {{ config | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='render.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
